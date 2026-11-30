@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f5">
+<meta name="description" content="CATOPIA — удивительный мир самых милых кошек. Породы, фотографии и интересные факты.">
+<title>CATOPIA — Мир милых кошек 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f6;--surface:#fff;--text:#302633;--muted:#887c89;--pink:#ff8fa8;--purple:#a98bea;--shadow:0 12px 40px #50304b12}
+.dark{--bg:#201b27;--surface:#302839;--text:#fff3fa;--muted:#c0afc5;--shadow:0 12px 40px #0003}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden}
+button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid #e8cbdc50}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:26px;font-weight:900;color:var(--pink)}.logo span{color:var(--text)}
+.navlinks{display:flex;gap:27px;align-items:center}.navlinks a{font-size:14px;font-weight:800;transition:.2s}.navlinks a:hover{color:var(--pink)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{border:0;background:var(--surface);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:19px;box-shadow:var(--shadow)}
+.menu-btn{display:none}
+.hero{padding:85px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.eyebrow{display:inline-block;padding:8px 16px;border-radius:30px;background:#ffe5ed;color:#d65c83;font-weight:900;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.08;font-weight:900;margin:22px 0}h1 span{color:var(--pink)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.8;max-width:480px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 23px;border:0;border-radius:16px;background:var(--pink);color:white;font-weight:900;box-shadow:0 8px 20px #ff8fa83b;transition:.25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px #ff8fa855}.btn.secondary{background:var(--surface);color:var(--text)}
+.hero-art{position:relative;min-width:0}
+.hero-img{width:100%;height:430px;object-fit:cover;border-radius:45% 45% 35% 35%;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite}
+.float-tag{position:absolute;background:var(--surface);padding:13px 18px;border-radius:18px;box-shadow:var(--shadow);font-weight:900}
+.tag-one{top:35px;left:-30px}.tag-two{bottom:35px;right:-20px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-13px) rotate(-1deg)}}
+.decor{position:absolute;border-radius:50%;z-index:-1;filter:blur(2px)}.d1{width:190px;height:190px;background:#ffdbe6;top:0;right:-50px}.d2{width:120px;height:120px;background:#e8ddff;bottom:0;left:-40px}
+section{padding:75px 0}.section-head{text-align:center;margin-bottom:38px}.section-head h2{font-size:clamp(29px,4vw,43px);font-weight:900}.section-head p{color:var(--muted);margin-top:10px}
+.kicker{color:var(--pink);font-weight:900;font-size:12px;letter-spacing:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fact{background:var(--surface);padding:27px;border-radius:24px;box-shadow:var(--shadow);text-align:center;transition:.3s}.fact:hover{transform:translateY(-7px)}
+.fact-icon{font-size:38px}.fact h3{margin:12px 0 6px}.fact p{font-size:14px;color:var(--muted);line-height:1.7}
+.gallery{background:color-mix(in srgb,var(--pink) 5%,var(--bg))}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{border:1px solid #edcbd8;background:var(--surface);color:var(--text);padding:10px 19px;border-radius:30px;font-weight:800;transition:.2s}
+.filter.active,.filter:hover{background:var(--pink);color:white;border-color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.cat-card{background:var(--surface);border-radius:25px;overflow:hidden;box-shadow:var(--shadow);transition:.3s}.cat-card:hover{transform:translateY(-8px)}
+.cat-card img{width:100%;height:225px;object-fit:cover;display:block;transition:.5s}.cat-card:hover img{transform:scale(1.05)}
+.cat-image{overflow:hidden}.cat-info{padding:20px}.cat-info h3{font-size:21px}.cat-info p{color:var(--muted);font-size:14px;margin:8px 0 15px;line-height:1.6}
+.cat-bottom{display:flex;align-items:center;justify-content:space-between}.tag{background:#ffe5ed;color:#ce6386;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.heart{border:0;background:transparent;font-size:25px;transition:.2s}.heart:hover{transform:scale(1.3)}
+.love{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.love img{width:100%;height:350px;object-fit:cover;border-radius:30px}
+.love h2{font-size:38px;line-height:1.2;margin:14px 0}.love p{color:var(--muted);line-height:1.9}.love-list{margin-top:20px;list-style:none}.love-list li{margin:12px 0;font-weight:800}
+.quote{background:linear-gradient(120deg,#ffb4c7,#c7afff);border-radius:35px;padding:55px 25px;text-align:center;color:#fff}
+.quote h2{font-size:clamp(25px,4vw,39px)}.quote p{margin-top:14px;font-weight:700}
+.sitemap{background:color-mix(in srgb,var(--purple) 7%,var(--bg))}.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.map-card{padding:22px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}.map-card h3{margin-bottom:13px;color:var(--pink)}
+.map-card a{display:block;color:var(--muted);font-size:14px;margin:10px 0}.map-card a:hover{color:var(--pink)}
+footer{padding:35px 0;background:var(--surface)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:13px}footer .logo{font-size:23px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:translateY(0)}
+#top{position:fixed;bottom:22px;right:22px;z-index:15;width:48px;height:48px;border:0;border-radius:50%;background:var(--pink);color:white;font-size:22px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--surface);padding:25px;flex-direction:column;box-shadow:var(--shadow)}.navlinks.open{display:flex}.menu-btn{display:block}.hero-grid,.love{grid-template-columns:1fr}.hero{padding-top:55px}.hero-art{max-width:520px;margin:20px auto 0;width:90%}.hero-img{height:350px}.cards{grid-template-columns:repeat(2,1fr)}.map-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.container{width:91%}.hero{padding:45px 0}.hero p{font-size:16px}.hero-img{height:280px}.tag-one{left:-10px}.tag-two{right:-10px}section{padding:55px 0}.facts{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cat-card img{height:250px}.love img{height:260px}.love h2{font-size:31px}.map-grid{grid-template-columns:1fr 1fr;gap:10px}.map-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Полностью текстовая галерея пород — без внешних фотографий */
+.breed-icon{height:150px;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,#ffe3ec,#eee4ff);transition:.3s}
+.cat-card:hover .breed-icon{transform:scale(1.03)}
+.hero-cat-art{height:430px;border-radius:48% 48% 35% 35%;background:linear-gradient(145deg,#ffe1e9,#e8ddff);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+.big-cat{font-size:clamp(150px,22vw,250px);filter:drop-shadow(0 15px 10px #68415b25);animation:float 5s ease-in-out infinite}
+.paw{position:absolute;font-size:45px;opacity:.65}.paw-one{top:70px;right:60px;transform:rotate(20deg)}.paw-two{bottom:65px;left:45px;transform:rotate(-25deg)}
+.about-cat-art{width:100%;height:350px;border-radius:30px;background:linear-gradient(135deg,#f9dbe8,#e6dcff);display:grid;place-items:center;font-size:150px;position:relative}
+.about-cat-art span{position:absolute;right:18%;top:20%;font-size:48px;color:#ff779b}
+@media(max-width:800px){.hero-cat-art{height:350px}}
+@media(max-width:520px){.hero-cat-art{height:280px}.about-cat-art{height:260px}.breed-icon{height:125px}}
+\n</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="#home">🐾 CAT<span>OPIA</span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Главная</a><a href="#facts">Факты</a><a href="#cats">Породы</a><a href="#about">О кошках</a><a href="#sitemap">Карта сайта</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Сменить тему">🌙</button><button class="icon-btn menu-btn" id="menu" aria-label="Открыть меню">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="decor d1"></div><div class="decor d2"></div><div class="container hero-grid">
+<div><span class="eyebrow">🐾 ДОБРО ПОЖАЛОВАТЬ В CATOPIA</span><h1>Мир, где <span>кошки</span> правят сердцами 💗</h1><p>Пушистые комочки счастья, маленькие хищники и настоящие мастера мурчания. Здесь живёт любовь к самым милым созданиям!</p><div class="buttons"><a href="#cats" class="btn">Посмотреть кошек 🐈</a><a href="#facts" class="btn secondary">Узнать факты</a></div></div>
+<div class="hero-art hero-cat-art"><div class="big-cat" aria-hidden="true">😻</div><div class="float-tag tag-one">💕 Мур-мур!</div><div class="float-tag tag-two">⭐ 100% милоты</div><div class="paw paw-one">🐾</div><div class="paw paw-two">🐾</div></div>
+</div></section>
+<section id="facts"><div class="container"><div class="section-head reveal"><span class="kicker">КОШАЧЬЯ МАГИЯ</span><h2>Почему мы их обожаем?</h2><p>Три причины, почему кошки делают жизнь лучше.</p></div><div class="facts">
+<article class="fact reveal"><div class="fact-icon">💗</div><h3>Дарят любовь</h3><p>Их мурчание и уютные объятия способны сделать любой день лучше.</p></article>
+<article class="fact reveal"><div class="fact-icon">😻</div><h3>Невероятно милые</h3><p>Каждый взгляд, потягивание и маленькая лапка — отдельный повод улыбнуться.</p></article>
+<article class="fact reveal"><div class="fact-icon">🎀</div><h3>Уникальные личности</h3><p>Каждая кошка обладает собственным характером, привычками и причудами.</p></article>
+</div></div></section>
+<section class="gallery" id="cats"><div class="container"><div class="section-head reveal"><span class="kicker">НАШИ ПУШИСТЫЕ ЗВЁЗДЫ</span><h2>Галерея милоты 🐈</h2><p>Выбирай любимую породу и не забудь поставить сердечко!</p></div>
+<div class="filters"><button class="filter active" data-filter="all">Все кошки</button><button class="filter" data-filter="fluffy">Пушистые</button><button class="filter" data-filter="short">Короткошёрстные</button><button class="filter" data-filter="special">Особенные</button></div>
+<div class="cards" id="cards">
+<article class="cat-card reveal" data-category="fluffy"><div class="breed-icon">🐱</div><div class="cat-info"><h3>Персидская кошка</h3><p>Спокойная и ласковая порода с роскошной длинной шерстью.</p><div class="cat-bottom"><span class="tag">Пушистая</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="short"><div class="breed-icon">🐈</div><div class="cat-info"><h3>Британская короткошёрстная</h3><p>Плюшевая шерсть, круглые щёчки и уравновешенный характер.</p><div class="cat-bottom"><span class="tag">Короткошёрстная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="fluffy"><div class="breed-icon">😺</div><div class="cat-info"><h3>Мейн-кун</h3><p>Крупная дружелюбная кошка с пушистым хвостом и кисточками на ушах.</p><div class="cat-bottom"><span class="tag">Пушистая</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="special"><div class="breed-icon">🐾</div><div class="cat-info"><h3>Сфинкс</h3><p>Необычная бесшёрстная кошка, которая любит тепло и внимание.</p><div class="cat-bottom"><span class="tag">Особенная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="short"><div class="breed-icon">😽</div><div class="cat-info"><h3>Сиамская кошка</h3><p>Изящная, разговорчивая и очень общительная порода с голубыми глазами.</p><div class="cat-bottom"><span class="tag">Короткошёрстная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="special"><div class="breed-icon">😻</div><div class="cat-info"><h3>Шотландская вислоухая</h3><p>Знаменита округлой мордочкой и загнутыми вперёд ушками.</p><div class="cat-bottom"><span class="tag">Особенная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="fluffy"><div class="breed-icon">🐈‍⬛</div><div class="cat-info"><h3>Сибирская кошка</h3><p>Выносливая, умная и независимая красавица с густой шерстью.</p><div class="cat-bottom"><span class="tag">Пушистая</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="short"><div class="breed-icon">🐈</div><div class="cat-info"><h3>Абиссинская кошка</h3><p>Любознательная и активная кошка с изящным телосложением.</p><div class="cat-bottom"><span class="tag">Короткошёрстная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+<article class="cat-card reveal" data-category="special"><div class="breed-icon">💗</div><div class="cat-info"><h3>Рэгдолл</h3><p>Нежная и спокойная кошка, известная своей любовью к общению.</p><div class="cat-bottom"><span class="tag">Особенная</span><button class="heart" aria-label="В избранное">🤍</button></div></div></article>
+</div>v></div></section>
+<section id="about"><div class="container love reveal"><div class="about-cat-art" role="img" aria-label="Милая кошка">🐈‍⬛<span>♥</span></div><div><span class="kicker">МАЛЕНЬКИЕ СЕКРЕТЫ</span><h2>Кошки — это больше, чем просто питомцы 💕</h2><p>Они умеют удивлять, смешить, успокаивать и становиться настоящими членами семьи. Каждая кошка — маленькая вселенная со своими секретами.</p><ul class="love-list"><li>🐾 У кошек очень чуткий слух.</li><li>💤 Они проводят много времени во сне.</li><li>😻 У каждой кошки свой характер.</li><li>💗 Мурчание может помогать расслабиться.</li></ul></div></div></section>
+<section><div class="container"><div class="quote reveal"><h2>«Время, проведённое с кошкой, никогда не потрачено зря» 🐱</h2><p>CATOPIA — место, где всегда найдётся немного счастья.</p></div></div></section>
+<section class="sitemap" id="sitemap"><div class="container"><div class="section-head"><span class="kicker">НАВИГАЦИЯ</span><h2>🗺️ Карта сайта</h2><p>Все уголки нашего кошачьего мира в одном месте.</p></div><div class="map-grid">
+<div class="map-card"><h3>🏠 Главная</h3><a href="#home">Приветствие</a><a href="#home">О CATOPIA</a></div>
+<div class="map-card"><h3>✨ Интересное</h3><a href="#facts">Почему мы любим кошек</a><a href="#about">Секреты кошек</a></div>
+<div class="map-card"><h3>🐈 Галерея</h3><a href="#cats">Пушистые породы</a><a href="#cats">Короткошёрстные</a><a href="#cats">Особенные кошки</a></div>
+<div class="map-card"><h3>💗 Ещё</h3><a href="#about">О кошках</a><a href="#sitemap">Карта сайта</a><a href="#home">Наверх ↑</a></div>
+</div></div></section>
+</main>
+<footer><div class="container footer-inner"><a class="logo" href="#home">🐾 CATOPIA</a><p>Создано с любовью к кошкам 💗 © 2026</p><a href="#home">Вернуться наверх ↑</a></div></footer>
+<button id="top" aria-label="Наверх">↑</button>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const theme=document.getElementById('theme');
+theme.addEventListener('click',()=>{document.body.classList.toggle('dark');theme.textContent=document.body.classList.contains('dark')?'☀️':'🌙'});
+const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.cat-card');
+filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));button.classList.add('active');const filter=button.dataset.filter;cards.forEach(card=>{card.style.display=filter==='all'||card.dataset.category===filter?'':'none'})}));
+document.querySelectorAll('.heart').forEach(button=>button.addEventListener('click',()=>{button.textContent=button.textContent==='🤍'?'❤️':'🤍'}));
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const topBtn=document.getElementById('top');
+window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+
+<script>
+(() => {
+  const catFallback = (index = 0) => {
+    const palettes = [
+      ["#ffd7e3", "#a98bea", "#fff7f2"],
+      ["#d9edff", "#ff9fb5", "#fffaf0"],
+      ["#fce7b2", "#e7a4c7", "#fff8f1"],
+      ["#d9f0e2", "#9d8bd8", "#fff9f0"],
+      ["#eadfff", "#f5a6b8", "#fff8f4"],
+      ["#ffe0c2", "#a7bce8", "#fff9f0"]
+    ];
+    const [a,b,c] = palettes[index % palettes.length];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+      <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <rect width="900" height="650" fill="url(#bg)"/>
+      <circle cx="450" cy="320" r="205" fill="${c}" opacity=".45"/>
+      <path d="M285 250 L270 90 Q265 45 310 85 L405 165 Q450 145 495 165 L590 85 Q635 45 630 90 L615 250" fill="#d99a76" stroke="#795b64" stroke-width="13" stroke-linejoin="round"/>
+      <ellipse cx="450" cy="340" rx="190" ry="180" fill="#f3c49f" stroke="#795b64" stroke-width="13"/>
+      <path d="M320 310 Q350 270 390 310 M510 310 Q550 270 580 310" fill="none" stroke="#493b45" stroke-width="17" stroke-linecap="round"/>
+      <ellipse cx="450" cy="380" rx="22" ry="15" fill="#d77d91"/>
+      <path d="M450 395 Q425 430 395 410 M450 395 Q475 430 505 410" fill="none" stroke="#795b64" stroke-width="9" stroke-linecap="round"/>
+      <path d="M285 380 L170 355 M285 415 L165 430 M615 380 L730 355 M615 415 L735 430" stroke="#795b64" stroke-width="7" stroke-linecap="round"/>
+      <text x="450" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="bold" fill="#604b62">CATOPIA • МЯУ!</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  };
+  document.querySelectorAll("img").forEach((img, i) => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      img.src = catFallback(i);
+      img.alt = "Иллюстрация милой кошки CATOPIA";
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
